@@ -1,0 +1,42 @@
+SVG Number Alert = 
+
+VAR _GROUP_OPEN =
+"<g>"
+
+VAR _GROUP_ANIM =
+"<animate 
+    attributeName=""opacity"" 
+    values=""1;0;1"" 
+    dur=""1s"" 
+    repeatCount=""indefinite"" />"
+
+VAR _GROUP_CLOSE =
+"</g>"
+
+VAR _PREFIX = "data:image/svg+xml;utf8, <svg width=""80"" height=""79"" viewBox=""0 0 80 79"" fill=""none"" xmlns=""http://www.w3.org/2000/svg"">"
+
+VAR _CIRCLE = "<path d=""M40 1.5C61.2808 1.5 78.5 18.5309 78.5 39.5C78.5 60.4691 61.2808 77.5 40 77.5C18.7192 77.5 1.5 60.4691 1.5 39.5C1.5 18.5309 18.7192 1.5 40 1.5Z"" stroke=""#C70707"" stroke-width=""3""/>"
+
+VAR _TEXT = 
+"<text 
+    x=""40""
+    y=""39.5""
+    text-anchor=""middle""
+    dominant-baseline=""middle""
+    fill=""#C70707"" 
+    font-size=""18""
+    font-family=""Segoe UI""
+    >"
+& [your measure here] &
+"</text>"
+
+VAR _SUFIX = "</svg>"
+
+RETURN
+    _PREFIX 
+    & _GROUP_OPEN 
+    & _CIRCLE 
+    & _TEXT 
+    &_GROUP_ANIM 
+    &_GROUP_CLOSE 
+    & _SUFIX
